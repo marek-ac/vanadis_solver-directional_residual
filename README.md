@@ -218,7 +218,7 @@ W_i P N_j
 For the diagonal diffusion tensor
 
 ```math
-\Lambda=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3),
+\Lambda=\mathrm{diag}(\lambda_1,\lambda_2,\lambda_3),
 ```
 
 the same volume operator, expanded into Cartesian components, is

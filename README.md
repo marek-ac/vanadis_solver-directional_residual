@@ -198,7 +198,7 @@ The diffusion part intentionally remains the standard Galerkin contribution
 \nabla N_i^{T}\Lambda\nabla N_j .
 ```
 
-The Directional Residual perturbation enters the transient, advective, reaction/source, and applicable boundary weighting through `W_i`.
+The Directional Residual perturbation enters the transient, advective, reaction, and volumetric source terms through `W_i`. Robin boundary contributions use the standard Galerkin test functions `N_i`.
 
 In simplified volume form, the element operator is
 
@@ -235,13 +235,37 @@ W_i q_e
 
 The corresponding boundary contributions are added separately.
 
+### Robin boundary condition (v2026.3.1, updated 9 December 2026)
+
+With outward unit normal `n`, the prescribed diffusive boundary flux is written as
+
+```math
+-\mathbf{n}^{T}\Lambda\nabla S = \alpha S - q_s ,
+```
+
+where `alpha` is the surface-exchange/deposition coefficient and **positive `q_s` is a prescribed influx into the computational domain**. The Robin terms use standard Galerkin weighting, consistently with the diffusion operator:
+
+```math
+H_{ij}^{R} =
+\int_{\Gamma_R} \alpha N_i N_j \,d\Gamma ,
+```
+
+```math
+F_i^{R} =
+\int_{\Gamma_R} q_s N_i \,d\Gamma .
+```
+
+The Robin matrix contribution is added to `H`, and the prescribed influx is added to the load vector `F`. At each boundary Gauss point, `alpha`, `q_s`, and the surface geometry are evaluated for the relevant time level; both the `n` and `n+1` contributions are assembled in the transient formulation. The 9-point (`3 x 3`) Q4 surface quadrature is unchanged.
+
+Earlier v2026.3.1 development code applied DR weighting `W_i` to the Robin matrix and surface flux and used a negative sign for the prescribed `q_s` load. The 9 December 2026 correction replaces these with `N_i` and a positive influx load. A regression comparison with `alpha = 0.01 m/s` and `q_s = 0` preserved solver convergence and numerical mass-balance closure; the nonzero-`q_s` case remains to be validated separately. This correction belongs to the v2026.3.1 development line and does not retroactively change the CMAS 2026 reference release v2026.2.1.
+
 This distinction is deliberate. Vanadis does **not** replace the Galerkin diffusion gradient by
 
 ```math
 \nabla W_i .
 ```
 
-The diffusion operator remains Galerkin, while the Directional Residual contribution enters through Petrov-Galerkin test weighting by `W_i`. Consequently, derivatives of `W_i` or `tau_DR` are not required by the present formulation.
+The diffusion operator and its Robin boundary terms retain standard Galerkin weighting, while the volume transient and transport-related terms use Petrov-Galerkin test weighting by `W_i`. Consequently, derivatives of `W_i` or `tau_DR` are not required by the present formulation.
 
 ### Transient formulation
 

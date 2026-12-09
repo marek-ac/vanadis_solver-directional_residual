@@ -215,6 +215,47 @@ W_i P N_j
 \,d\Omega .
 ```
 
+For the diagonal diffusion tensor
+
+```math
+\Lambda=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3),
+```
+
+the same volume operator, expanded into Cartesian components, is
+
+```math
+\begin{aligned}
+H_{ij}=\int_{\Omega_e}\Bigg[
+&\lambda_1\frac{\partial N_i}{\partial x}
+           \frac{\partial N_j}{\partial x}
++\lambda_2\frac{\partial N_i}{\partial y}
+           \frac{\partial N_j}{\partial y}\\
+&+\lambda_3\frac{\partial N_i}{\partial z}
+           \frac{\partial N_j}{\partial z}\\
+&+W_i\left(
+ v_x\frac{\partial N_j}{\partial x}
++v_y\frac{\partial N_j}{\partial y}
++v_z\frac{\partial N_j}{\partial z}
+\right)\\
+&+W_i P N_j
+\Bigg] \, d\Omega .
+\end{aligned}
+```
+
+The DR test weight in the same Cartesian notation is
+
+```math
+W_i=N_i+\tau_{\mathrm{DR}}\left(
+ v_x\frac{\partial N_i}{\partial x}
++v_y\frac{\partial N_i}{\partial y}
++v_z\frac{\partial N_i}{\partial z}
+\right).
+```
+
+This component-wise form corresponds directly to the volume assembly in
+`VANADIS.FOR`. The Robin boundary terms are assembled separately using
+standard Galerkin weights `N_i`, as described below.
+
 The DR-weighted mass matrix is
 
 ```math

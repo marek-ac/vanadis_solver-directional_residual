@@ -5,7 +5,7 @@
 !   - Commercial license (contact author)
 ! See LICENSE.md for details.
 !
-! VANADIS 3D v3.1.0 development line - 07.10.2026
+! VANADIS 3D v3.1.0 development line - 09.12.2026
 ! Terrain-following mesh with terrain-consistent velocity field
 ! Quadrature: 3x3x3 HEX8 volume, 3x3 Q4 boundary
 ! DR: Jacobian metric h_stream, safe Pe, pure-advection K=0 limit
@@ -1051,8 +1051,8 @@ c----------- n fields and DR test function
          enddo
 
 c=======================================================================
-c  Robin boundary on face 3.  alpha and the DR weight are evaluated
-c  independently at n and n+1 at every 3x3 surface Gauss point.
+c  Robin boundary on face 3.  alpha and standard test weights are
+c  evaluated at n and n+1 at every 3x3 surface Gauss point.
 c=======================================================================
          i_wb = 3
 
@@ -1088,14 +1088,14 @@ c=======================================================================
      &                             alfa_old,qs_old)
 
                   do i = 1, 8
-                     fmv(i) = fmv(i) - qs*w(i)*detjs*swgt
+                     fmv(i) = fmv(i) + qs*n1(i)*detjs*swgt
                      fmv_n(i) = fmv_n(i)
-     &                        - qs_old*w_old(i)*detjs*swgt
+     &                        + qs_old*n_old(i)*detjs*swgt
                      do j = 1, 8
                         hma(i,j) = hma(i,j)
-     &                    + alfaa*w(i)*n1(j)*detjs*swgt
+     &                    + alfaa*n1(i)*n1(j)*detjs*swgt
                         hma_old(i,j) = hma_old(i,j)
-     &                    + alfa_old*w_old(i)*n_old(j)*detjs*swgt
+     &                    + alfa_old*n_old(i)*n_old(j)*detjs*swgt
                      enddo
                   enddo
 

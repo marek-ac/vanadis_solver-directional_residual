@@ -43,6 +43,26 @@ is available without the need to compile the source code.
 
 ---
 
+## ANSI C Port — Windows 10, OpenMP and CUDA
+
+Vanadis **v2026.3.1** also includes a directly translated **ANSI C implementation** of the Fortran solver. It retains **Directional Residual (DR)** stabilization, `theta = 2/3` time integration, **Element-by-Element (EbE)** matrix operations, nonlinear Picard iterations, and mass-balance diagnostics. The original Fortran implementation remains the reference.
+
+The C port has been compiled and executed on **Windows 10 x64** with **Microsoft Visual Studio 2019**, **OpenMP**, and an external **CUDA BiCG kernel** (`cudatest.cu`). The CUDA kernel is compiled separately and linked with the C application.
+
+In the documented test case (**2166 HEX8 elements, 2800 nodes, 20 time steps of 100 s**), the C + CUDA implementation reproduced the Fortran + CUDA results:
+
+- Final mass: **410.75556184800430 kg** (C) versus **410.75556184800433 kg** (Fortran).
+- Total BiCG iterations: **1580** in both runs.
+- Mass-balance diagnostics agree to floating-point precision.
+- The compared final concentration-map BMP files were pixel-identical.
+
+These results establish **numerical agreement for the tested configuration**, not a claim of exhaustive validation across all settings. The runs used different CPU thread counts for matrix assembly (Fortran: one; C: two), so the observed execution-time difference should not be attributed to the programming language alone.
+
+**Source and test inputs:** [C port directory](src_v2026_3_1/port_C/)  
+**Verification and Windows build details:** [C port validation](src_v2026_3_1/port_C/VALIDATION.md)
+
+---
+
 ## Key features
 
 - three-dimensional atmospheric advection-diffusion-reaction modeling
@@ -65,6 +85,7 @@ is available without the need to compile the source code.
 - 9-point (`3 x 3`) Gauss integration for Q4 boundary terms
 - full mass-balance diagnostics
 - full-SUPG reference variant for controlled DR–SUPG comparisons in v2026.3.1
+- verified ANSI C port with Windows 10, OpenMP, and CUDA execution support (v2026.3.1)
 - buffered result output and post-processing support
 
 ---

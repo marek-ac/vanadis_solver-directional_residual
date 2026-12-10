@@ -1,3 +1,7 @@
+Name: Directional_Residual_stabilzation_Vanadis_v2026_3_1_dev1b.zip
+Size: 671575 bytes : 655 KiB
+SHA256: c7651949dcafb41544b569e35453ea3e3798d0c3d8402e2b9c88c68d877788fc
+
 /releases/tag/v2026.3.1-dev1
 Name: Directional_Residual_stabilzation_Vanadis_v2026_3_1_dev1.zip
 Size: 1085322 bytes (1059 KiB)

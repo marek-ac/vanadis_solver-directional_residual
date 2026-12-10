@@ -18,7 +18,7 @@ Vanadis is built around an **Element-by-Element (EbE)** architecture. Element ma
 
 The CUDA implementation supports both atomic Element-by-Element operations and a graph-coloring variant for conflict-free processing of independent element groups. The solver uses DBCG with lightweight diagonal preconditioning.
 
-Vanadis **v2026.3.1** is the current development line. It extends the model toward **terrain-following meshes**, spatially and temporally variable physical fields, **27-point HEX8 volume integration**, **9-point Q4 boundary integration**, and full mass-balance diagnostics.
+Vanadis **v2026.3.1** is the current development line. It extends the model toward **terrain-following meshes**, spatially and temporally variable physical fields, **27-point HEX8 volume integration**, **9-point Q4 boundary integration**, and full mass-balance diagnostics. A separate [full-SUPG reference implementation](src_v2026_3_1/SUPG/) is provided to enable direct numerical comparison with the main DR formulation.
 
 Vanadis **v2026.3.0** introduced a **nonlinear concentration-dependent reaction/decay coefficient P(S)**, solved by **Picard iteration**, together with generalized **time-dependent source handling Q(t)**.
 
@@ -64,6 +64,7 @@ is available without the need to compile the source code.
 - 27-point (`3 x 3 x 3`) Gauss integration for HEX8 volume terms
 - 9-point (`3 x 3`) Gauss integration for Q4 boundary terms
 - full mass-balance diagnostics
+- full-SUPG reference variant for controlled DR–SUPG comparisons in v2026.3.1
 - buffered result output and post-processing support
 
 ---
@@ -226,12 +227,9 @@ the same volume operator, expanded into Cartesian components, is
 ```math
 \begin{aligned}
 H_{ij}=\int_{\Omega_e}\Bigg[
-&\lambda_1\frac{\partial N_i}{\partial x}
-           \frac{\partial N_j}{\partial x}
-+\lambda_2\frac{\partial N_i}{\partial y}
-           \frac{\partial N_j}{\partial y}\\
-&+\lambda_3\frac{\partial N_i}{\partial z}
-           \frac{\partial N_j}{\partial z}\\
+&\lambda_1\frac{\partial N_i}{\partial x}\frac{\partial N_j}{\partial x}
++\lambda_2\frac{\partial N_i}{\partial y}\frac{\partial N_j}{\partial y}
++\lambda_3\frac{\partial N_i}{\partial z}\frac{\partial N_j}{\partial z}\\
 &+W_i\left(
  v_x\frac{\partial N_j}{\partial x}
 +v_y\frac{\partial N_j}{\partial y}
@@ -307,6 +305,46 @@ This distinction is deliberate. Vanadis does **not** replace the Galerkin diffus
 ```
 
 The diffusion operator and its Robin boundary terms retain standard Galerkin weighting, while the volume transient and transport-related terms use Petrov-Galerkin test weighting by `W_i`. Consequently, derivatives of `W_i` or `tau_DR` are not required by the present formulation.
+
+### DR and full SUPG comparison (v2026.3.1)
+
+The development tree includes a separate [full residual-based SUPG reference implementation](src_v2026_3_1/SUPG/) using the same stabilization parameter as DR. The comparison isolates the contribution of the **strong diffusion residual** omitted from the DR perturbation:
+
+```math
+H_{ij}^{\mathrm{SUPG}} - H_{ij}^{\mathrm{DR}}
+= -\int_{\Omega_e}
+\tau_{\mathrm{DR}}(\mathbf{v}\cdot\nabla N_i)
+\,\nabla\cdot(\Lambda\nabla N_j)\,d\Omega .
+```
+
+For **axis-aligned rectangular HEX8 elements**, the trilinear shape functions satisfy, in physical coordinates,
+
+```math
+\frac{\partial^2 N_j}{\partial x^2}
+=\frac{\partial^2 N_j}{\partial y^2}
+=\frac{\partial^2 N_j}{\partial z^2}=0 .
+```
+
+Consequently, if the diffusion tensor is diagonal and its coefficients `Kx`, `Ky`, and `Kz` are **constant within each element**, then
+
+```math
+\nabla\cdot(\Lambda\nabla N_j)=0
+```
+
+in each element interior. In this case, DR and the full residual-based SUPG reference variant produce **algebraically identical element operators**, provided that they use the same stabilization parameter, remaining discretization terms, quadrature, and boundary treatment. The diffusion coefficients may differ from one element to another. This is an element-interior result; it does not, by itself, eliminate flux jumps across element interfaces.
+
+Axis-aligned rectangular meshes may also represent solid buildings by **excluding the elements occupied by obstacles**, without disturbing this elementwise equivalence in the remaining regular elements. However, such a simulation requires explicit handling of the new obstacle boundaries and an **obstacle-consistent velocity field** with no flow through solid walls. Removing elements alone does not calculate the airflow around a building or automatically prevent transport through incorrectly specified boundaries; the current code should not be interpreted as providing a complete obstacle-handling workflow without further mesh and boundary-condition implementation.
+
+A **mildly deformed terrain-following HEX8 test** performed in December 2026 showed close agreement between the two variants at `t = 2000 s`:
+
+| Comparison quantity | DR | Full SUPG | Relative difference |
+| --- | ---: | ---: | ---: |
+| Upper concentration-scale value on the displayed bitmap (mg/m³) | 9.663 | 9.654 | approximately 0.093% |
+| Total pollutant mass (kg) | 410.75556 | 410.75272 | approximately 0.00069% |
+
+These are results for **one specific test configuration**, not a general error bound for deformed HEX8 meshes or a demonstration of accuracy relative to an analytical or measured reference. The concentration numbers refer to the bitmap **scale endpoints**, not a separately verified nodewise concentration-error norm.
+
+The alternative source, detailed mathematical description, and numerical evidence are available in [`src_v2026_3_1/SUPG/`](src_v2026_3_1/SUPG/), including its [`README.md`](src_v2026_3_1/SUPG/README.md) and [`validation/`](src_v2026_3_1/SUPG/validation/) subdirectory.
 
 ### Transient formulation
 
@@ -415,6 +453,8 @@ The same local HEX8/DR formulation, transient assembly, OpenMP parallelization, 
 - `src_v2026_2_1/` — source snapshot corresponding to the CMAS 2026 reference release
 - `src_v2026_3_0/` — v2026.3.0 released development snapshot with nonlinear `P(S)` and generalized `Q(t)`
 - `src_v2026_3_1/` — current v2026.3.1 development baseline, including terrain-following meshes, local physical fields, higher-order Gauss integration, full mass-balance diagnostics, documentation, and validation cases
+- [`src_v2026_3_1/SUPG/`](src_v2026_3_1/SUPG/) — alternative full-SUPG source, mathematical description, and DR–SUPG comparison material
+- [`src_v2026_3_1/SUPG/validation/`](src_v2026_3_1/SUPG/validation/) — results and logs for the SUPG comparison case
 - `docs/v2026_3_0/` — technical documentation and architectural comparison material for v2026.3.0
 - `tools/` — standalone post-processing utilities for bitmap rendering, animation-frame generation, and NetCDF-4 conversion
 - `source_code.txt` — guide to key source files and release structure
@@ -493,8 +533,11 @@ The v3.1 line extends Vanadis toward:
 - 9-point Q4 boundary integration
 - full mass-balance diagnostics
 - validation on distorted terrain-following meshes
+- a separate full-SUPG comparison implementation and test results
 
-v2026.3.1 is currently a **development version**, not yet the final v3.1 release.
+A development snapshot tagged **`v2026.3.1-dev1`** was previously published. The subsequent **`v2026.3.1-dev1b`** package is prepared for release; its final availability should be checked in [GitHub Releases](https://github.com/marek-ac/vanadis_solver-directional_residual/releases). The archive filename and declared SHA-256 checksum are listed in [`SHA256SUM.txt`](SHA256SUM.txt). The checksum must be checked against the exact release archive before distribution.
+
+v2026.3.1 remains a **development version**, not the final v3.1 release.
 
 ---
 
@@ -532,6 +575,8 @@ It includes guides for:
 The current v3.1 baseline also includes reproducible validation material under:
 
 `src_v2026_3_1/validation/`
+
+A separate DR–SUPG comparison, with the alternative source code and supporting test data, is documented in [`src_v2026_3_1/SUPG/README.md`](src_v2026_3_1/SUPG/README.md).
 
 ---
 

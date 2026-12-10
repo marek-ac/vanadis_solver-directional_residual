@@ -1,0 +1,410 @@
+C:\Magazyn\docdr\plyta_ver_1_07_6_base_and_full\!_test_C>vanadis_3_1_cuda.exe
+******************************************************
+ Vanadis 3D v3.1 DR theta=2/3 - direct C translation
+ Copyright (c) 1995-2026 Marek Chodorski
+******************************************************
+
+ Configuration parameters:
+ Q=1 K=40 P=0.0007 V1=0 V2=-5 V3=0 ALPHA=0.01
+ v,K,alpha evaluated locally at Gauss points.
+ IS IT CORRECT? [Y/N]
+Y
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 100 sec
+ P(S) range [1/s] min=0.0007 max=0.0007
+ Czas montowania macierzy/wektora = 0.025556 sekund
+ Czas solvera = 0.394379 sekund; BiCG iterations: 64 residual 6.68152398e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 1.000000e+00
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 100 sec
+ P(S) range [1/s] min=0.0007 max=0.0036828822
+ Czas montowania macierzy/wektora = 0.018880 sekund
+ Czas solvera = 0.023152 sekund; BiCG iterations: 53 residual 2.32941963e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 2.649895e-02
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 100 sec
+ P(S) range [1/s] min=0.0007 max=0.0036391704
+ Czas montowania macierzy/wektora = 0.018937 sekund
+ Czas solvera = 0.016941 sekund; BiCG iterations: 36 residual 8.57585512e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 6.127142e-04
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 100 sec
+ P(S) range [1/s] min=0.0007 max=0.0036397285
+ Czas montowania macierzy/wektora = 0.026559 sekund
+ Czas solvera = 0.012216 sekund; BiCG iterations: 26 residual 7.13860026e-09 status 0
+ nonlinear P(S) iteration: 4 relative change 1.173228e-05
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 100 sec
+ P(S) range [1/s] min=0.0007 max=0.0036397214
+ Czas montowania macierzy/wektora = 0.019175 sekund
+ Czas solvera = 0.006589 sekund; BiCG iterations: 12 residual 7.42673264e-09 status 0
+ nonlinear P(S) iteration: 5 relative change 1.966437e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 100 sec
+ P(S) range [1/s] min=0.0007 max=0.0036397215
+ Czas montowania macierzy/wektora = 0.019126 sekund
+ Czas solvera = 0.001737 sekund; BiCG iterations: 0 residual 7.65576507e-09 status 0
+ nonlinear P(S) iteration: 6 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008370 sekund
+czas=100 masa=92.46925952245192 MASS BALANCE EPS=2.139044852e-07 CUM EPS=2.139044852e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 200 sec
+ P(S) range [1/s] min=0.0007 max=0.0036397215
+ Czas montowania macierzy/wektora = 0.019299 sekund
+ Czas solvera = 0.029421 sekund; BiCG iterations: 69 residual 6.78448761e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 4.416741e-01
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 200 sec
+ P(S) range [1/s] min=0.0007 max=0.0027782904
+ Czas montowania macierzy/wektora = 0.024089 sekund
+ Czas solvera = 0.021317 sekund; BiCG iterations: 49 residual 6.15430816e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 5.583148e-03
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 200 sec
+ P(S) range [1/s] min=0.0007 max=0.0027868479
+ Czas montowania macierzy/wektora = 0.018908 sekund
+ Czas solvera = 0.015935 sekund; BiCG iterations: 35 residual 5.97500514e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 8.151737e-05
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 200 sec
+ P(S) range [1/s] min=0.0007 max=0.0027867729
+ Czas montowania macierzy/wektora = 0.019361 sekund
+ Czas solvera = 0.011361 sekund; BiCG iterations: 23 residual 5.17002076e-09 status 0
+ nonlinear P(S) iteration: 4 relative change 1.649802e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 200 sec
+ P(S) range [1/s] min=0.0007 max=0.0027867736
+ Czas montowania macierzy/wektora = 0.018914 sekund
+ Czas solvera = 0.004166 sekund; BiCG iterations: 6 residual 7.25942856e-09 status 0
+ nonlinear P(S) iteration: 5 relative change 3.606546e-08
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 200 sec
+ P(S) range [1/s] min=0.0007 max=0.0027867735
+ Czas montowania macierzy/wektora = 0.019289 sekund
+ Czas solvera = 0.001736 sekund; BiCG iterations: 0 residual 7.16674076e-09 status 0
+ nonlinear P(S) iteration: 6 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008504 sekund
+czas=200 masa=182.8729652493751 MASS BALANCE EPS=7.579320283e-07 CUM EPS=9.718365135e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 300 sec
+ P(S) range [1/s] min=0.0007 max=0.0027867735
+ Czas montowania macierzy/wektora = 0.019356 sekund
+ Czas solvera = 0.027902 sekund; BiCG iterations: 66 residual 7.92629525e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 1.790921e-01
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 300 sec
+ P(S) range [1/s] min=0.0007 max=0.003022368
+ Czas montowania macierzy/wektora = 0.019080 sekund
+ Czas solvera = 0.019771 sekund; BiCG iterations: 45 residual 8.91799250e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 1.637833e-03
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 300 sec
+ P(S) range [1/s] min=0.0007 max=0.0030194429
+ Czas montowania macierzy/wektora = 0.019067 sekund
+ Czas solvera = 0.014100 sekund; BiCG iterations: 31 residual 7.86017010e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 1.936130e-05
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 300 sec
+ P(S) range [1/s] min=0.0007 max=0.0030194719
+ Czas montowania macierzy/wektora = 0.027352 sekund
+ Czas solvera = 0.008132 sekund; BiCG iterations: 16 residual 8.65110916e-09 status 0
+ nonlinear P(S) iteration: 4 relative change 3.250905e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 300 sec
+ P(S) range [1/s] min=0.0007 max=0.0030194716
+ Czas montowania macierzy/wektora = 0.019475 sekund
+ Czas solvera = 0.001799 sekund; BiCG iterations: 0 residual 9.73237663e-09 status 0
+ nonlinear P(S) iteration: 5 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008182 sekund
+czas=300 masa=276.1925737888645 MASS BALANCE EPS=-1.291871428e-06 CUM EPS=-3.200349141e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 400 sec
+ P(S) range [1/s] min=0.0007 max=0.0030194716
+ Czas montowania macierzy/wektora = 0.019133 sekund
+ Czas solvera = 0.027398 sekund; BiCG iterations: 65 residual 9.13098574e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 7.907457e-02
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 400 sec
+ P(S) range [1/s] min=0.0007 max=0.0029642225
+ Czas montowania macierzy/wektora = 0.019891 sekund
+ Czas solvera = 0.019115 sekund; BiCG iterations: 44 residual 7.42213612e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 5.829617e-04
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 400 sec
+ P(S) range [1/s] min=0.0007 max=0.0029649702
+ Czas montowania macierzy/wektora = 0.019048 sekund
+ Czas solvera = 0.013702 sekund; BiCG iterations: 30 residual 9.40018147e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 5.813872e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 400 sec
+ P(S) range [1/s] min=0.0007 max=0.0029649631
+ Czas montowania macierzy/wektora = 0.018746 sekund
+ Czas solvera = 0.005786 sekund; BiCG iterations: 10 residual 6.59733135e-09 status 0
+ nonlinear P(S) iteration: 4 relative change 6.946447e-08
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 400 sec
+ P(S) range [1/s] min=0.0007 max=0.0029649631
+ Czas montowania macierzy/wektora = 0.018972 sekund
+ Czas solvera = 0.001742 sekund; BiCG iterations: 0 residual 6.79384574e-09 status 0
+ nonlinear P(S) iteration: 5 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008942 sekund
+czas=400 masa=355.0804827704177 MASS BALANCE EPS=2.800166499e-08 CUM EPS=-2.920332491e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 500 sec
+ P(S) range [1/s] min=0.0007 max=0.0029649631
+ Czas montowania macierzy/wektora = 0.018951 sekund
+ Czas solvera = 0.027017 sekund; BiCG iterations: 64 residual 5.31188652e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 3.575454e-02
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 500 sec
+ P(S) range [1/s] min=0.0007 max=0.0029737959
+ Czas montowania macierzy/wektora = 0.024161 sekund
+ Czas solvera = 0.016974 sekund; BiCG iterations: 38 residual 9.34108357e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 2.150457e-04
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 500 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735996
+ Czas montowania macierzy/wektora = 0.018613 sekund
+ Czas solvera = 0.010055 sekund; BiCG iterations: 21 residual 9.21156960e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 1.835330e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 500 sec
+ P(S) range [1/s] min=0.0007 max=0.0029736015
+ Czas montowania macierzy/wektora = 0.019184 sekund
+ Czas solvera = 0.003404 sekund; BiCG iterations: 4 residual 9.49177388e-09 status 0
+ nonlinear P(S) iteration: 4 relative change 2.102771e-08
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 500 sec
+ P(S) range [1/s] min=0.0007 max=0.0029736015
+ Czas montowania macierzy/wektora = 0.018845 sekund
+ Czas solvera = 0.001858 sekund; BiCG iterations: 0 residual 9.40920346e-09 status 0
+ nonlinear P(S) iteration: 5 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.024146 sekund
+czas=500 masa=397.2774353515525 MASS BALANCE EPS=-8.933557183e-07 CUM EPS=-1.185388967e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 600 sec
+ P(S) range [1/s] min=0.0007 max=0.0029736015
+ Czas montowania macierzy/wektora = 0.019085 sekund
+ Czas solvera = 0.025949 sekund; BiCG iterations: 61 residual 9.78808213e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 1.423447e-02
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 600 sec
+ P(S) range [1/s] min=0.0007 max=0.0029745667
+ Czas montowania macierzy/wektora = 0.018951 sekund
+ Czas solvera = 0.015311 sekund; BiCG iterations: 34 residual 8.26329080e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 7.923382e-05
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 600 sec
+ P(S) range [1/s] min=0.0007 max=0.002974609
+ Czas montowania macierzy/wektora = 0.019184 sekund
+ Czas solvera = 0.009840 sekund; BiCG iterations: 20 residual 3.80947090e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 7.046764e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 600 sec
+ P(S) range [1/s] min=0.0007 max=0.0029746085
+ Czas montowania macierzy/wektora = 0.018856 sekund
+ Czas solvera = 0.001753 sekund; BiCG iterations: 0 residual 9.18203513e-09 status 0
+ nonlinear P(S) iteration: 4 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008579 sekund
+czas=600 masa=408.2859943995221 MASS BALANCE EPS=1.949486638e-06 CUM EPS=7.640976705e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 700 sec
+ P(S) range [1/s] min=0.0007 max=0.0029746085
+ Czas montowania macierzy/wektora = 0.018840 sekund
+ Czas solvera = 0.023555 sekund; BiCG iterations: 55 residual 7.48235838e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 6.186656e-03
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 700 sec
+ P(S) range [1/s] min=0.0007 max=0.0029727217
+ Czas montowania macierzy/wektora = 0.026766 sekund
+ Czas solvera = 0.014050 sekund; BiCG iterations: 31 residual 8.96576866e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 2.851815e-05
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 700 sec
+ P(S) range [1/s] min=0.0007 max=0.0029727151
+ Czas montowania macierzy/wektora = 0.018971 sekund
+ Czas solvera = 0.007122 sekund; BiCG iterations: 13 residual 9.31440768e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 2.568330e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 700 sec
+ P(S) range [1/s] min=0.0007 max=0.0029727152
+ Czas montowania macierzy/wektora = 0.019320 sekund
+ Czas solvera = 0.001742 sekund; BiCG iterations: 0 residual 9.70083000e-09 status 0
+ nonlinear P(S) iteration: 4 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008417 sekund
+czas=700 masa=409.5771884003479 MASS BALANCE EPS=-1.804089536e-06 CUM EPS=-1.039991865e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 800 sec
+ P(S) range [1/s] min=0.0007 max=0.0029727152
+ Czas montowania macierzy/wektora = 0.018758 sekund
+ Czas solvera = 0.022476 sekund; BiCG iterations: 52 residual 4.39392088e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 2.771565e-03
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 800 sec
+ P(S) range [1/s] min=0.0007 max=0.0029739675
+ Czas montowania macierzy/wektora = 0.018560 sekund
+ Czas solvera = 0.011656 sekund; BiCG iterations: 25 residual 7.65968313e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 1.086398e-05
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 800 sec
+ P(S) range [1/s] min=0.0007 max=0.002973967
+ Czas montowania macierzy/wektora = 0.019149 sekund
+ Czas solvera = 0.007136 sekund; BiCG iterations: 13 residual 2.18541462e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 8.786904e-08
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 800 sec
+ P(S) range [1/s] min=0.0007 max=0.002973967
+ Czas montowania macierzy/wektora = 0.027283 sekund
+ Czas solvera = 0.002122 sekund; BiCG iterations: 0 residual 2.21803984e-09 status 0
+ nonlinear P(S) iteration: 4 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008233 sekund
+czas=800 masa=410.4194733265402 MASS BALANCE EPS=2.071389389e-07 CUM EPS=-8.328529262e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 900 sec
+ P(S) range [1/s] min=0.0007 max=0.002973967
+ Czas montowania macierzy/wektora = 0.022530 sekund
+ Czas solvera = 0.022353 sekund; BiCG iterations: 52 residual 2.28463517e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 1.220754e-03
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 900 sec
+ P(S) range [1/s] min=0.0007 max=0.0029733019
+ Czas montowania macierzy/wektora = 0.018826 sekund
+ Czas solvera = 0.011561 sekund; BiCG iterations: 24 residual 4.72372148e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 4.520395e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 900 sec
+ P(S) range [1/s] min=0.0007 max=0.002973303
+ Czas montowania macierzy/wektora = 0.020141 sekund
+ Czas solvera = 0.003314 sekund; BiCG iterations: 4 residual 7.96841435e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 2.758261e-08
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 900 sec
+ P(S) range [1/s] min=0.0007 max=0.002973303
+ Czas montowania macierzy/wektora = 0.019383 sekund
+ Czas solvera = 0.001842 sekund; BiCG iterations: 0 residual 7.82341252e-09 status 0
+ nonlinear P(S) iteration: 4 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008329 sekund
+czas=900 masa=410.7204030192459 MASS BALANCE EPS=7.895001914e-07 CUM EPS=-4.335273474e-08
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1000 sec
+ P(S) range [1/s] min=0.0007 max=0.002973303
+ Czas montowania macierzy/wektora = 0.019382 sekund
+ Czas solvera = 0.021563 sekund; BiCG iterations: 50 residual 6.13293141e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 5.368223e-04
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1000 sec
+ P(S) range [1/s] min=0.0007 max=0.0029736232
+ Czas montowania macierzy/wektora = 0.018967 sekund
+ Czas solvera = 0.009960 sekund; BiCG iterations: 21 residual 8.59532709e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 1.905579e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1000 sec
+ P(S) range [1/s] min=0.0007 max=0.0029736226
+ Czas montowania macierzy/wektora = 0.018706 sekund
+ Czas solvera = 0.003335 sekund; BiCG iterations: 4 residual 3.44325526e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 9.908506e-09
+ Czas zapisu na dysk = 0.008408 sekund
+czas=1000 masa=410.7195532206288 MASS BALANCE EPS=-4.381037115e-07 CUM EPS=-4.814564463e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1100 sec
+ P(S) range [1/s] min=0.0007 max=0.0029736226
+ Czas montowania macierzy/wektora = 0.019081 sekund
+ Czas solvera = 0.019249 sekund; BiCG iterations: 44 residual 4.50497277e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 2.389471e-04
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1100 sec
+ P(S) range [1/s] min=0.0007 max=0.0029734765
+ Czas montowania macierzy/wektora = 0.019309 sekund
+ Czas solvera = 0.007627 sekund; BiCG iterations: 15 residual 9.29091841e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 7.655232e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1100 sec
+ P(S) range [1/s] min=0.0007 max=0.0029734768
+ Czas montowania macierzy/wektora = 0.019195 sekund
+ Czas solvera = 0.002378 sekund; BiCG iterations: 1 residual 7.37194522e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 2.812182e-09
+ Czas zapisu na dysk = 0.008281 sekund
+czas=1100 masa=410.750647869547 MASS BALANCE EPS=1.839475487e-07 CUM EPS=-2.975088975e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1200 sec
+ P(S) range [1/s] min=0.0007 max=0.0029734768
+ Czas montowania macierzy/wektora = 0.023386 sekund
+ Czas solvera = 0.017198 sekund; BiCG iterations: 39 residual 3.27979395e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 1.072533e-04
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1200 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735413
+ Czas montowania macierzy/wektora = 0.019097 sekund
+ Czas solvera = 0.006847 sekund; BiCG iterations: 13 residual 5.04691882e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 2.990148e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1200 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735411
+ Czas montowania macierzy/wektora = 0.023672 sekund
+ Czas solvera = 0.001980 sekund; BiCG iterations: 0 residual 5.40785759e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008146 sekund
+czas=1200 masa=410.7548423088668 MASS BALANCE EPS=-7.573806542e-07 CUM EPS=-1.054889552e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1300 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735411
+ Czas montowania macierzy/wektora = 0.019385 sekund
+ Czas solvera = 0.013972 sekund; BiCG iterations: 31 residual 8.66397011e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 4.844683e-05
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1300 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735133
+ Czas montowania macierzy/wektora = 0.019692 sekund
+ Czas solvera = 0.006965 sekund; BiCG iterations: 13 residual 5.54522696e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 1.162807e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1300 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735134
+ Czas montowania macierzy/wektora = 0.018848 sekund
+ Czas solvera = 0.001859 sekund; BiCG iterations: 0 residual 5.67180663e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008258 sekund
+czas=1300 masa=410.754246075247 MASS BALANCE EPS=4.22170352e-07 CUM EPS=-6.327191997e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1400 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735134
+ Czas montowania macierzy/wektora = 0.019084 sekund
+ Czas solvera = 0.014145 sekund; BiCG iterations: 31 residual 3.28895874e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 2.178350e-05
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1400 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735252
+ Czas montowania macierzy/wektora = 0.018923 sekund
+ Czas solvera = 0.005425 sekund; BiCG iterations: 9 residual 4.47678691e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 4.612585e-08
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1400 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735252
+ Czas montowania macierzy/wektora = 0.020714 sekund
+ Czas solvera = 0.001744 sekund; BiCG iterations: 0 residual 4.49781380e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008525 sekund
+czas=1400 masa=410.7557720831367 MASS BALANCE EPS=-2.961165606e-07 CUM EPS=-9.288357603e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1500 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735252
+ Czas montowania macierzy/wektora = 0.018755 sekund
+ Czas solvera = 0.013347 sekund; BiCG iterations: 29 residual 7.08603148e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 9.738061e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1500 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735202
+ Czas montowania macierzy/wektora = 0.019452 sekund
+ Czas solvera = 0.002940 sekund; BiCG iterations: 3 residual 6.99419018e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 1.875768e-08
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1500 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735202
+ Czas montowania macierzy/wektora = 0.019165 sekund
+ Czas solvera = 0.001754 sekund; BiCG iterations: 0 residual 6.98125587e-09 status 0
+ nonlinear P(S) iteration: 3 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008246 sekund
+czas=1500 masa=410.7554118971893 MASS BALANCE EPS=2.864216739e-07 CUM EPS=-6.424140864e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1600 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735202
+ Czas montowania macierzy/wektora = 0.019020 sekund
+ Czas solvera = 0.011528 sekund; BiCG iterations: 25 residual 7.00045371e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 4.355295e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1600 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735223
+ Czas montowania macierzy/wektora = 0.021645 sekund
+ Czas solvera = 0.002155 sekund; BiCG iterations: 1 residual 7.62480035e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 5.693705e-09
+ Czas zapisu na dysk = 0.008414 sekund
+czas=1600 masa=410.7555734591372 MASS BALANCE EPS=-1.356564923e-07 CUM EPS=-7.780705786e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1700 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735223
+ Czas montowania macierzy/wektora = 0.019175 sekund
+ Czas solvera = 0.009581 sekund; BiCG iterations: 20 residual 5.75048864e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 1.957000e-06
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1700 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735214
+ Czas montowania macierzy/wektora = 0.018744 sekund
+ Czas solvera = 0.001761 sekund; BiCG iterations: 0 residual 7.89127582e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.009077 sekund
+czas=1700 masa=410.755559989254 MASS BALANCE EPS=2.45468442e-07 CUM EPS=-5.326021366e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1800 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735214
+ Czas montowania macierzy/wektora = 0.019114 sekund
+ Czas solvera = 0.009212 sekund; BiCG iterations: 18 residual 3.78503707e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 8.863227e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1800 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735218
+ Czas montowania macierzy/wektora = 0.019008 sekund
+ Czas solvera = 0.001726 sekund; BiCG iterations: 0 residual 4.40802414e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008280 sekund
+czas=1800 masa=410.7555580688202 MASS BALANCE EPS=-8.950112829e-08 CUM EPS=-6.221032649e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1900 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735218
+ Czas montowania macierzy/wektora = 0.019255 sekund
+ Czas solvera = 0.008121 sekund; BiCG iterations: 14 residual 9.56779091e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 4.030351e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 1900 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735216
+ Czas montowania macierzy/wektora = 0.027788 sekund
+ Czas solvera = 0.001860 sekund; BiCG iterations: 0 residual 9.62825634e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008685 sekund
+czas=1900 masa=410.7555646948288 MASS BALANCE EPS=1.996414056e-08 CUM EPS=-6.021391243e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 2000 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735216
+ Czas montowania macierzy/wektora = 0.029048 sekund
+ Czas solvera = 0.005015 sekund; BiCG iterations: 8 residual 8.98357955e-09 status 0
+ nonlinear P(S) iteration: 1 relative change 1.834719e-07
+matrix/vector creation... nr of elements: 2166 nodes: 2800 time: 2000 sec
+ P(S) range [1/s] min=0.0007 max=0.0029735217
+ Czas montowania macierzy/wektora = 0.018826 sekund
+ Czas solvera = 0.001892 sekund; BiCG iterations: 0 residual 9.02127706e-09 status 0
+ nonlinear P(S) iteration: 2 relative change 0.000000e+00
+ Czas zapisu na dysk = 0.008930 sekund
+czas=2000 masa=410.7555618480043 MASS BALANCE EPS=2.846783289e-07 CUM EPS=-3.174607954e-07
+Czas calkowity = 3.649526 sekund
+Czas podzialu plikow = 0.857635 sekund
+
+C:\Magazyn\docdr\plyta_ver_1_07_6_base_and_full\!_test_C>

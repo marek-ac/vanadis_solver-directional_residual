@@ -47,13 +47,32 @@ HEX8 and 9-point Q4 integration, and EbE/DBCG/CUDA architecture remain the same.
 
 ### Exact equivalence on rectangular elements
 
-For axis-aligned rectangular HEX8 elements with diagonal diffusion that is
-constant **within each element**, trilinear shape functions satisfy
-`N_j,xx=N_j,yy=N_j,zz=0`. Thus the strong element-interior diffusion residual
-vanishes exactly, and **DR and this SUPG variant have identical element
-operators** (subject to equal boundary/time discretization and numerical
-roundoff). This statement concerns the element-interior residual; diffusion
-flux jumps across element interfaces are a separate issue.
+For axis-aligned rectangular HEX8 elements, the trilinear shape functions
+satisfy the following identities in **physical Cartesian coordinates**:
+
+```math
+\frac{\partial^2 N_j}{\partial x^2}
+=\frac{\partial^2 N_j}{\partial y^2}
+=\frac{\partial^2 N_j}{\partial z^2}=0.
+```
+
+These identities concern the *pure* second derivatives; mixed second
+derivatives need not vanish. If, in addition, the diffusion tensor is diagonal
+and its coefficients `Kx`, `Ky` and `Kz` are constant **within each element**,
+then
+
+```math
+\nabla\cdot(\Lambda\nabla N_j)
+=K_x\frac{\partial^2 N_j}{\partial x^2}
++K_y\frac{\partial^2 N_j}{\partial y^2}
++K_z\frac{\partial^2 N_j}{\partial z^2}=0.
+```
+
+Thus the strong element-interior diffusion residual vanishes exactly, and
+**DR and this SUPG variant have identical element operators** (subject to
+equal boundary/time discretization and numerical roundoff). This statement
+concerns the element-interior residual; diffusion flux jumps across element
+interfaces are a separate issue.
 
 For distorted HEX8 elements, or spatially varying diffusion coefficients, the
 strong diffusion residual generally does not vanish, so the two variants need

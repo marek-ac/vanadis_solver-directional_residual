@@ -1,0 +1,712 @@
+marek@marek-CUDA:~$ mc
+
+marek@marek-CUDA:/media/marek/9C1092B1109291BE1/Magazyn/docdr/plyta_ver_1_07_6_base_and_full/!_test_korekta_tau_P$ make
+gfortran -O3 -fopenmp -ffixed-line-length-none -c VANADIS.FOR -o VANADIS.o
+/usr/local/cuda/bin/nvcc -O3 -arch=sm_61 -c cudatest.cu -o cudatest.o
+/usr/local/cuda/bin/nvcc -O3 -arch=sm_61 -o vanadis VANADIS.o cudatest.o -lgfortran -Xcompiler -fopenmp
+marek@marek-CUDA:/media/marek/9C1092B1109291BE1/Magazyn/docdr/plyta_ver_1_07_6_base_and_full/!_test_korekta_tau_P$ 
+marek@marek-CUDA:/media/marek/9C1092B1109291BE1/Magazyn/docdr/plyta_ver_1_07_6_base_and_full/!_test_korekta_tau_P$ 
+marek@marek-CUDA:/media/marek/9C1092B1109291BE1/Magazyn/docdr/plyta_ver_1_07_6_base_and_full/!_test_korekta_tau_P$ 
+marek@marek-CUDA:/media/marek/9C1092B1109291BE1/Magazyn/docdr/plyta_ver_1_07_6_base_and_full/!_test_korekta_tau_P$ ./vanadis
+ ******************************************************
+  
+  Vanadis 3D - A three-dimensional FEM model 
+               for atmospheric pollutant transport 
+  
+  author:   Marek Chodorski
+  e-mail:   marek_ac@wp.pl
+  
+ ******************************************************
+  
+  Configuration parameters:
+  
+ Q[kg/s]    =    0.10D+01
+ K[m^2/s]   =    0.40D+02
+ P[1/s]     =    0.70D-03
+ V1[m/s]    =    0.00D+00
+ V2[m/s]    =   -0.50D+01
+ V3[m/s]    =    0.00D+00
+ ALPHA[m/s] =    0.10D-01
+  v,K,alpha are evaluated locally at Gauss points.
+  
+  Results in T_ttttt.TXT X[m],Y[m],Z[m],		       S(x,y,z)[mg/m^3]
+  
+  Results are written to output directory
+  
+  IS IT CORRECT?  [Y/N]
+Y
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    100 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.70000E-03
+ Czas montowania macierzy/wektora =    2.0621061325073242E-002  sekund
+ solving a system of equations...
+ Czas solvera =   0.14880013465881348       sekund
+ OK - number of iterations:    64 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.6434E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.1000E+01
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    100 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.36829E-02
+ Czas montowania macierzy/wektora =    1.8425941467285156E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.2306203842163086E-002  sekund
+ OK - number of iterations:    53 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.2292E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.2650E-01
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    100 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.36392E-02
+ Czas montowania macierzy/wektora =    1.6048908233642578E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.5387058258056641E-002  sekund
+ OK - number of iterations:    36 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.8414E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.6126E-03
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    100 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.36397E-02
+ Czas montowania macierzy/wektora =    2.3321866989135742E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.1280059814453125E-002  sekund
+ OK - number of iterations:    26 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7081E-08 --- 
+ nonlinear P(S) iteration:   4  relative change: 0.1173E-04
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    100 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.36397E-02
+ Czas montowania macierzy/wektora =    1.8445014953613281E-002  sekund
+ solving a system of equations...
+ Czas solvera =    6.0729980468750000E-003  sekund
+ OK - number of iterations:    12 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7419E-08 --- 
+ nonlinear P(S) iteration:   5  relative change: 0.1965E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    100 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.36397E-02
+ Czas montowania macierzy/wektora =    1.9977092742919922E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.0098381042480469E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7647E-08 --- 
+ nonlinear P(S) iteration:   6  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1123895645141602E-002  sekund
+ czas=         100  masa=   92.454940733394793     
+ MASS BALANCE [kg]: dM=   92.454940733394793       Q=   100.00000000000000       OUT=   8.0268110036881408E-017  IN=   3.5509629343964778E-017
+                      DIV=   0.0000000000000000       P=   8.3737214712431829       ALPHA=  0.39292509250615737       DIR=  -1.2215870848588775       EPS=   2.1228525781680219E-007
+ CUMULATIVE [kg]: Q=   100.00000000000000       OUT=   8.0268110036881408E-017  IN=   3.5509629343964778E-017  DIV=   0.0000000000000000       P=   8.3737214712431829       ALPHA=  0.39292509250615737       DIR=  -1.2215870848588775       EPS=   2.1228525781680219E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    200 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.36397E-02
+ Czas montowania macierzy/wektora =    1.6551971435546875E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.8759002685546875E-002  sekund
+ OK - number of iterations:    69 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.6371E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.4417E+00
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    200 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.27783E-02
+ Czas montowania macierzy/wektora =    1.6731023788452148E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.0278930664062500E-002  sekund
+ OK - number of iterations:    49 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.5813E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.5583E-02
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    200 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.27869E-02
+ Czas montowania macierzy/wektora =    1.7346143722534180E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.5064954757690430E-002  sekund
+ OK - number of iterations:    35 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.6005E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.8152E-04
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    200 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.27868E-02
+ Czas montowania macierzy/wektora =    1.7601966857910156E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.0185956954956055E-002  sekund
+ OK - number of iterations:    23 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.5151E-08 --- 
+ nonlinear P(S) iteration:   4  relative change: 0.1650E-05
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    200 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.27868E-02
+ Czas montowania macierzy/wektora =    1.9793033599853516E-002  sekund
+ solving a system of equations...
+ Czas solvera =    3.3550262451171875E-003  sekund
+ OK - number of iterations:     6 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7251E-08 --- 
+ nonlinear P(S) iteration:   5  relative change: 0.3607E-07
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    200 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.27868E-02
+ Czas montowania macierzy/wektora =    1.9896030426025391E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.4103813171386719E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7158E-08 --- 
+ nonlinear P(S) iteration:   6  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.0828018188476562E-002  sekund
+ czas=         200  masa=   182.73583515296059     
+ MASS BALANCE [kg]: dM=   90.280894419565797       Q=   100.00000000000000       OUT=   1.0705787774578482E-016  IN=   4.6822543518301963E-017
+                      DIV=   0.0000000000000000       P=   17.769528126152096       ALPHA=  0.97283818488052987       DIR=  -9.0232599727986784       EPS=   7.5779973940370837E-007
+ CUMULATIVE [kg]: Q=   200.00000000000000       OUT=   1.8732598778266623E-016  IN=   8.2332172862266747E-017  DIV=   0.0000000000000000       P=   26.143249597395279       ALPHA=   1.3657632773866872       DIR=  -10.244847057657555       EPS=   9.7008499722051056E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    300 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.27868E-02
+ Czas montowania macierzy/wektora =    1.8339872360229492E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.7640819549560547E-002  sekund
+ OK - number of iterations:    66 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7914E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.1791E+00
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    300 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.30224E-02
+ Czas montowania macierzy/wektora =    1.6402959823608398E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.9086122512817383E-002  sekund
+ OK - number of iterations:    45 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.8776E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.1638E-02
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    300 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.30194E-02
+ Czas montowania macierzy/wektora =    1.5872955322265625E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.3419866561889648E-002  sekund
+ OK - number of iterations:    31 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7837E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.1936E-04
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    300 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.30195E-02
+ Czas montowania macierzy/wektora =    1.6763210296630859E-002  sekund
+ solving a system of equations...
+ Czas solvera =    7.4391365051269531E-003  sekund
+ OK - number of iterations:    16 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.8653E-08 --- 
+ nonlinear P(S) iteration:   4  relative change: 0.3252E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    300 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.30195E-02
+ Czas montowania macierzy/wektora =    1.6819000244140625E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.6702575683593750E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9733E-08 --- 
+ nonlinear P(S) iteration:   5  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1124134063720703E-002  sekund
+ czas=         300  masa=   275.78886070020008     
+ MASS BALANCE [kg]: dM=   93.053025547239486       Q=   100.00000000000000       OUT=   9.9413795229042526E-017  IN=   4.3521516661032247E-017
+                      DIV=   0.0000000000000000       P=   25.408125311007499       ALPHA=   1.4579051241349441       DIR=  -19.919057280703939       EPS=  -1.2983220187834377E-006
+ CUMULATIVE [kg]: Q=   300.00000000000000       OUT=   2.8673978301170877E-016  IN=   1.2585368952329899E-016  DIV=   0.0000000000000000       P=   51.551374908402778       ALPHA=   2.8236684015216316       DIR=  -30.163904338361494       EPS=  -3.2823702156292711E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    400 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.30195E-02
+ Czas montowania macierzy/wektora =    2.2946119308471680E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.7081012725830078E-002  sekund
+ OK - number of iterations:    65 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9164E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.7907E-01
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    400 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29642E-02
+ Czas montowania macierzy/wektora =    1.8118858337402344E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.8493175506591797E-002  sekund
+ OK - number of iterations:    44 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7334E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.5845E-03
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    400 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29650E-02
+ Czas montowania macierzy/wektora =    1.6951084136962891E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.1337041854858398E-002  sekund
+ OK - number of iterations:    26 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.8805E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.5823E-05
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    400 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29650E-02
+ Czas montowania macierzy/wektora =    1.7324924468994141E-002  sekund
+ solving a system of equations...
+ Czas solvera =    4.9879550933837891E-003  sekund
+ OK - number of iterations:    10 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.5439E-08 --- 
+ nonlinear P(S) iteration:   4  relative change: 0.6989E-07
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    400 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29650E-02
+ Czas montowania macierzy/wektora =    1.6524076461791992E-002  sekund
+ solving a system of equations...
+ Czas solvera =    8.1205368041992188E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.5660E-08 --- 
+ nonlinear P(S) iteration:   5  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1369943618774414E-002  sekund
+ czas=         400  masa=   354.59472761172600     
+ MASS BALANCE [kg]: dM=   78.805866911525925       Q=   100.00000000000000       OUT=   1.0146889052596616E-016  IN=   4.4439611925323153E-017
+                      DIV=   0.0000000000000000       P=   32.032799322702687       ALPHA=   1.8396383163855534       DIR=  -12.678304448420183       EPS=   1.0219399371180771E-007
+ CUMULATIVE [kg]: Q=   400.00000000000000       OUT=   3.8820867353767493E-016  IN=   1.7029330144862213E-016  DIV=   0.0000000000000000       P=   83.584174231105465       ALPHA=   4.6633067179071848       DIR=  -42.842208786781676       EPS=  -2.2604302785111940E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    500 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29650E-02
+ Czas montowania macierzy/wektora =    1.6031026840209961E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.6624917984008789E-002  sekund
+ OK - number of iterations:    64 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.5124E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.3584E-01
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    500 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29738E-02
+ Czas montowania macierzy/wektora =    1.8454074859619141E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.6251087188720703E-002  sekund
+ OK - number of iterations:    38 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9313E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.2150E-03
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    500 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29736E-02
+ Czas montowania macierzy/wektora =    1.8161058425903320E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.1958045959472656E-003  sekund
+ OK - number of iterations:    21 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9102E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.1836E-05
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    500 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29736E-02
+ Czas montowania macierzy/wektora =    2.0709991455078125E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.6280879974365234E-003  sekund
+ OK - number of iterations:     4 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9481E-08 --- 
+ nonlinear P(S) iteration:   4  relative change: 0.2098E-07
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    500 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29736E-02
+ Czas montowania macierzy/wektora =    1.5846014022827148E-002  sekund
+ solving a system of equations...
+ Czas solvera =    8.6712837219238281E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9398E-08 --- 
+ nonlinear P(S) iteration:   5  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1543035507202148E-002  sekund
+ czas=         500  masa=   397.22077194448008     
+ MASS BALANCE [kg]: dM=   42.626044332754077       Q=   100.00000000000000       OUT=   1.0102663141489862E-016  IN=   4.4225653664054128E-017
+                      DIV=   0.0000000000000000       P=   36.278484622359002       ALPHA=   2.0686395311959318       DIR=   19.026830612341918       EPS=  -9.0134906827188388E-007
+ CUMULATIVE [kg]: Q=   500.00000000000000       OUT=   4.8923530495257358E-016  IN=   2.1451895511267626E-016  DIV=   0.0000000000000000       P=   119.86265885346447       ALPHA=   6.7319462491031166       DIR=  -23.815378174439758       EPS=  -1.1273920961230033E-006
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    600 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29736E-02
+ Czas montowania macierzy/wektora =    1.5720129013061523E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.5673151016235352E-002  sekund
+ OK - number of iterations:    61 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9951E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.1428E-01
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    600 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29746E-02
+ Czas montowania macierzy/wektora =    1.9549846649169922E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.4940023422241211E-002  sekund
+ OK - number of iterations:    34 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7571E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.7926E-04
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    600 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29746E-02
+ Czas montowania macierzy/wektora =    2.5144100189208984E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.1760158538818359E-003  sekund
+ OK - number of iterations:    20 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.3769E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.7047E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    600 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29746E-02
+ Czas montowania macierzy/wektora =    1.7539024353027344E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.1050701141357422E-003  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9144E-08 --- 
+ nonlinear P(S) iteration:   4  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.2135982513427734E-002  sekund
+ czas=         600  masa=   408.85728957502863     
+ MASS BALANCE [kg]: dM=   11.636517630548553       Q=   100.00000000000000       OUT=   1.0107038657400901E-016  IN=   4.4257088388496956E-017
+                      DIV=   0.0000000000000000       P=   37.966594962188054       ALPHA=   2.1497592967268795       DIR=   48.247130055903270       EPS=   1.9453667547963960E-006
+ CUMULATIVE [kg]: Q=   600.00000000000000       OUT=   5.9030569152658263E-016  IN=   2.5877604350117321E-016  DIV=   0.0000000000000000       P=   157.82925381565252       ALPHA=   8.8817055458299965       DIR=   24.431751881463512       EPS=   8.1797465867339270E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    700 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29746E-02
+ Czas montowania macierzy/wektora =    1.8206119537353516E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.3165941238403320E-002  sekund
+ OK - number of iterations:    55 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.6662E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.6180E-02
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    700 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29727E-02
+ Czas montowania macierzy/wektora =    1.7991065979003906E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.3747215270996094E-002  sekund
+ OK - number of iterations:    31 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.8856E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.2858E-04
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    700 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29727E-02
+ Czas montowania macierzy/wektora =    1.6083955764770508E-002  sekund
+ solving a system of equations...
+ Czas solvera =    6.1180591583251953E-003  sekund
+ OK - number of iterations:    13 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9302E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.2569E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    700 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29727E-02
+ Czas montowania macierzy/wektora =    1.6805887222290039E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.0828971862792969E-003  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9699E-08 --- 
+ nonlinear P(S) iteration:   4  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1466026306152344E-002  sekund
+ czas=         700  masa=   410.52061121611888     
+ MASS BALANCE [kg]: dM=   1.6633216410902492       Q=   100.00000000000000       OUT=   1.0109917193057559E-016  IN=   4.4263551471953034E-017
+                      DIV=   0.0000000000000000       P=   38.345161767350660       ALPHA=   2.1657195863166017       DIR=   57.825795188527664       EPS=  -1.8167148283509960E-006
+ CUMULATIVE [kg]: Q=   700.00000000000000       OUT=   6.9140486345715823E-016  IN=   3.0303959497312623E-016  DIV=   0.0000000000000000       P=   196.17441558300317       ALPHA=   11.047425132146598       DIR=   82.257547069991176       EPS=  -9.9874016967760326E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    800 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29727E-02
+ Czas montowania macierzy/wektora =    1.8225193023681641E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.1965980529785156E-002  sekund
+ OK - number of iterations:    52 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.4763E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.2775E-02
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    800 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29740E-02
+ Czas montowania macierzy/wektora =    1.7258882522583008E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.0961055755615234E-002  sekund
+ OK - number of iterations:    25 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.6846E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.1087E-04
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    800 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29740E-02
+ Czas montowania macierzy/wektora =    1.6896009445190430E-002  sekund
+ solving a system of equations...
+ Czas solvera =    6.1480998992919922E-003  sekund
+ OK - number of iterations:    13 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.2041E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.8793E-07
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    800 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29740E-02
+ Czas montowania macierzy/wektora =    1.8352985382080078E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.1229515075683594E-003  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.2128E-08 --- 
+ nonlinear P(S) iteration:   4  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1932134628295898E-002  sekund
+ czas=         800  masa=   411.48880452923066     
+ MASS BALANCE [kg]: dM=  0.96819331311178303       Q=   100.00000000000000       OUT=   1.0107208819442042E-016  IN=   4.4254452286704735E-017
+                      DIV=   0.0000000000000000       P=   38.437182203814487       ALPHA=   2.1704817219123624       DIR=   58.424143043888520       EPS=   2.8272715013599736E-007
+ CUMULATIVE [kg]: Q=   800.00000000000000       OUT=   7.9247695165157868E-016  IN=   3.4729404725983098E-016  DIV=   0.0000000000000000       P=   234.61159778681764       ALPHA=   13.217906854058960       DIR=   140.68169011387971       EPS=  -7.1601301954160590E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    900 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29740E-02
+ Czas montowania macierzy/wektora =    1.7038106918334961E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.2388935089111328E-002  sekund
+ OK - number of iterations:    52 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.2156E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.1222E-02
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    900 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29733E-02
+ Czas montowania macierzy/wektora =    1.7028808593750000E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.0711908340454102E-002  sekund
+ OK - number of iterations:    24 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.3849E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.4522E-05
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    900 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29733E-02
+ Czas montowania macierzy/wektora =    1.6839981079101562E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.6891231536865234E-003  sekund
+ OK - number of iterations:     4 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7956E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.2759E-07
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:    900 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29733E-02
+ Czas montowania macierzy/wektora =    1.6857862472534180E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.2891292572021484E-003  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7811E-08 --- 
+ nonlinear P(S) iteration:   4  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1552810668945312E-002  sekund
+ czas=         900  masa=   411.83520709798478     
+ MASS BALANCE [kg]: dM=  0.34640256875411524       Q=   100.00000000000000       OUT=   1.0108804118064657E-016  IN=   4.4260288647455583E-017
+                      DIV=   0.0000000000000000       P=   38.479721984183620       ALPHA=   2.1727640432481001       DIR=   59.001112119384828       EPS=   7.1557066405603109E-007
+ CUMULATIVE [kg]: Q=   900.00000000000000       OUT=   8.9356499283222518E-016  IN=   3.9155433590728656E-016  DIV=   0.0000000000000000       P=   273.09131977100128       ALPHA=   15.390670897307061       DIR=   199.68280223326454       EPS=  -4.4235548557480797E-010
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1000 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29733E-02
+ Czas montowania macierzy/wektora =    2.5556087493896484E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.1420955657958984E-002  sekund
+ OK - number of iterations:    50 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.6153E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.5364E-03
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1000 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29736E-02
+ Czas montowania macierzy/wektora =    1.6388177871704102E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.5977783203125000E-003  sekund
+ OK - number of iterations:    21 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.8284E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.1910E-05
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1000 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29736E-02
+ Czas montowania macierzy/wektora =    1.6367912292480469E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.5198459625244141E-003  sekund
+ OK - number of iterations:     4 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.3374E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.9915E-08
+ Czas zapisu na dysk =    1.1034011840820312E-002  sekund
+ czas=        1000  masa=   411.85305694755328     
+ MASS BALANCE [kg]: dM=   1.7849849568506215E-002  Q=   100.00000000000000       OUT=   1.0108002886540132E-016  IN=   4.4257226411169710E-017
+                      DIV=   0.0000000000000000       P=   38.489155050038704       ALPHA=   2.1731197776107485       DIR=   59.319874870370036       EPS=  -4.5241200297141404E-007
+ CUMULATIVE [kg]: Q=   1000.0000000000000       OUT=   9.9464502169762651E-016  IN=   4.3581156231845627E-016  DIV=   0.0000000000000000       P=   311.58047482103996       ALPHA=   17.563790674917808       DIR=   259.00267710363460       EPS=  -4.5285435845698885E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1100 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29736E-02
+ Czas montowania macierzy/wektora =    1.5872955322265625E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.8893003463745117E-002  sekund
+ OK - number of iterations:    44 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.4436E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.2390E-03
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1100 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.5945911407470703E-002  sekund
+ solving a system of equations...
+ Czas solvera =    7.1918964385986328E-003  sekund
+ OK - number of iterations:    16 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.5650E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.7662E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1100 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7350912094116211E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.9492073059082031E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7022E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1629104614257812E-002  sekund
+ czas=        1100  masa=   411.88940145165327     
+ MASS BALANCE [kg]: dM=   3.6344504099986352E-002  Q=   100.00000000000000       OUT=   1.0108373622747655E-016  IN=   4.4258689373149596E-017
+                      DIV=   0.0000000000000000       P=   38.491454242738740       ALPHA=   2.1732516869070366       DIR=   59.298949742397632       EPS=   1.7614339498095433E-007
+ CUMULATIVE [kg]: Q=   1100.0000000000000       OUT=   1.0957287579251031E-015  IN=   4.8007025169160590E-016  DIV=   0.0000000000000000       P=   350.07192906377873       ALPHA=   19.737042361824845       DIR=   318.30162684603221       EPS=  -2.7671096347603452E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1200 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.6126871109008789E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.6227006912231445E-002  sekund
+ OK - number of iterations:    38 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.8513E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.1072E-03
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1200 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.5767097473144531E-002  sekund
+ solving a system of equations...
+ Czas solvera =    5.9590339660644531E-003  sekund
+ OK - number of iterations:    12 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9411E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.2992E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1200 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7248153686523438E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.0540485382080078E-003  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9569E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1888027191162109E-002  sekund
+ czas=        1200  masa=   411.89553909983920     
+ MASS BALANCE [kg]: dM=   6.1376481859269916E-003  Q=   100.00000000000000       OUT=   1.0108210550401854E-016  IN=   4.4258027138831030E-017
+                      DIV=   0.0000000000000000       P=   38.492682431254785       ALPHA=   2.1733171217776257       DIR=   59.327862108565824       EPS=  -6.9021583470885162E-007
+ CUMULATIVE [kg]: Q=   1200.0000000000000       OUT=   1.1968108634291216E-015  IN=   5.2432827883043689E-016  DIV=   0.0000000000000000       P=   388.56461149503349       ALPHA=   21.910359483602470       DIR=   377.62948895459806       EPS=  -9.6692679818488614E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1300 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7429828643798828E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.3307094573974609E-002  sekund
+ OK - number of iterations:    31 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.8962E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.4844E-04
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1300 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    2.5508880615234375E-002  sekund
+ solving a system of equations...
+ Czas solvera =    6.1800479888916016E-003  sekund
+ OK - number of iterations:    13 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.5506E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.1164E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1300 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7781019210815430E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.1460781097412109E-003  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.5635E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1013031005859375E-002  sekund
+ czas=        1300  masa=   411.89561382076198     
+ MASS BALANCE [kg]: dM=   7.4720922782489652E-005  Q=   100.00000000000000       OUT=   1.0108279833133227E-016  IN=   4.4258316808390217E-017
+                      DIV=   0.0000000000000000       P=   38.492830483904164       ALPHA=   2.1733195909235619       DIR=   59.333775638254984       EPS=   4.3400549287753165E-007
+ CUMULATIVE [kg]: Q=   1300.0000000000000       OUT=   1.2978936617604540E-015  IN=   5.6858659563882711E-016  DIV=   0.0000000000000000       P=   427.05744197893767       ALPHA=   24.083679074526032       DIR=   436.96326459285302       EPS=  -5.3292130530735449E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1400 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.6847848892211914E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.3541936874389648E-002  sekund
+ OK - number of iterations:    31 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.3422E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.2178E-04
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1400 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.8181085586547852E-002  sekund
+ solving a system of equations...
+ Czas solvera =    4.6589374542236328E-003  sekund
+ OK - number of iterations:     9 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.4479E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.4619E-07
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1400 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7040967941284180E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.2490749359130859E-003  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.4501E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1765003204345703E-002  sekund
+ czas=        1400  masa=   411.89730758135494     
+ MASS BALANCE [kg]: dM=   1.6937605929570054E-003  Q=   100.00000000000000       OUT=   1.0108251140538850E-016  IN=   4.4258193000445108E-017
+                      DIV=   0.0000000000000000       P=   38.492919514338482       ALPHA=   2.1733260647019286       DIR=   59.332060365825335       EPS=  -2.9454130157091640E-007
+ CUMULATIVE [kg]: Q=   1400.0000000000000       OUT=   1.3989761731658424E-015  IN=   6.1284478863927217E-016  DIV=   0.0000000000000000       P=   465.55036149327617       ALPHA=   26.257005139227960       DIR=   496.29532495867835       EPS=  -8.2746260687827089E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1500 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.6557931900024414E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.1461019515991211E-002  sekund
+ OK - number of iterations:    26 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9437E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.9735E-05
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1500 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    2.0745038986206055E-002  sekund
+ solving a system of equations...
+ Czas solvera =    2.3500919342041016E-003  sekund
+ OK - number of iterations:     3 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7347E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.1847E-07
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1500 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.6096115112304688E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.2196464538574219E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7338E-08 --- 
+ nonlinear P(S) iteration:   3  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.0792016983032227E-002  sekund
+ czas=        1500  masa=   411.89702606008120     
+ MASS BALANCE [kg]: dM=  -2.8152127373459734E-004  Q=   100.00000000000000       OUT=   1.0108262793092384E-016  IN=   4.4258245070641938E-017
+                      DIV=   0.0000000000000000       P=   38.492947159798575       ALPHA=   2.1733269216217779       DIR=   59.334007920547627       EPS=   4.8069424707364306E-007
+ CUMULATIVE [kg]: Q=   1500.0000000000000       OUT=   1.5000588010967663E-015  IN=   6.5710303370991415E-016  DIV=   0.0000000000000000       P=   504.04330865307475       ALPHA=   28.430332060849739       DIR=   555.62933287922601       EPS=  -3.4676835980462783E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1600 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.6354084014892578E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.0710954666137695E-002  sekund
+ OK - number of iterations:    25 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.6923E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.4355E-05
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1600 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7961978912353516E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.4019012451171875E-003  sekund
+ OK - number of iterations:     1 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7674E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.5705E-08
+ Czas zapisu na dysk =    1.3050079345703125E-002  sekund
+ czas=        1600  masa=   411.89720315874791     
+ MASS BALANCE [kg]: dM=   1.7709866671111740E-004  Q=   100.00000000000000       OUT=   1.0108258153066083E-016  IN=   4.4258223441099797E-017
+                      DIV=   0.0000000000000000       P=   38.492948764391933       ALPHA=   2.1733270312513349       DIR=   59.333546923858080       EPS=  -1.8183194328003083E-007
+ CUMULATIVE [kg]: Q=   1600.0000000000000       OUT=   1.6011413826274272E-015  IN=   7.0136125715101394E-016  DIV=   0.0000000000000000       P=   542.53625741746669       ALPHA=   30.603659092101076       DIR=   614.96287980308409       EPS=  -5.2860030308465866E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1700 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.6082048416137695E-002  sekund
+ solving a system of equations...
+ Czas solvera =    8.7788105010986328E-003  sekund
+ OK - number of iterations:    20 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.7739E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.1957E-05
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1700 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7397165298461914E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.0098381042480469E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9437E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1228799819946289E-002  sekund
+ czas=        1700  masa=   411.89719711622593     
+ MASS BALANCE [kg]: dM=  -6.0425219885473780E-006  Q=   100.00000000000000       OUT=   1.0108259957686176E-016  IN=   4.4258232299300752E-017
+                      DIV=   0.0000000000000000       P=   38.492953030236777       ALPHA=   2.1733273026636857       DIR=   59.333725996683981       EPS=   2.8706245558396404E-007
+ CUMULATIVE [kg]: Q=   1700.0000000000000       OUT=   1.7022239822042889E-015  IN=   7.4561948945031469E-016  DIV=   0.0000000000000000       P=   581.02921044770346       ALPHA=   32.776986394764762       DIR=   674.29660579976803       EPS=  -2.4153784750069462E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1800 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    2.3387908935546875E-002  sekund
+ solving a system of equations...
+ Czas solvera =    8.1870555877685547E-003  sekund
+ OK - number of iterations:    18 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.4430E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.8862E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1800 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.8604040145874023E-002  sekund
+ solving a system of equations...
+ Czas solvera =    1.0120868682861328E-003  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.4975E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.0489940643310547E-002  sekund
+ czas=        1800  masa=   411.89719714730484     
+ MASS BALANCE [kg]: dM=   3.1078911888471339E-008  Q=   100.00000000000000       OUT=   1.0108259261225759E-016  IN=   4.4258228695084923E-017
+                      DIV=   0.0000000000000000       P=   38.492952784422179       ALPHA=   2.1733272468609770       DIR=   59.333719851350509       EPS=  -8.6287421652286866E-008
+ CUMULATIVE [kg]: Q=   1800.0000000000000       OUT=   1.8033065748165464E-015  IN=   7.8987771814539959E-016  DIV=   0.0000000000000000       P=   619.52216323212565       ALPHA=   34.950313641625741       DIR=   733.63032565111848       EPS=  -3.2782526915298149E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1900 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7781019210815430E-002  sekund
+ solving a system of equations...
+ Czas solvera =    6.6339969635009766E-003  sekund
+ OK - number of iterations:    14 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9587E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.4030E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   1900 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7529964447021484E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.8490715026855469E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9648E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.1255025863647461E-002  sekund
+ czas=        1900  masa=   411.89720424110220     
+ MASS BALANCE [kg]: dM=   7.0937973646323371E-006  Q=   100.00000000000000       OUT=   1.0108259522720893E-016  IN=   4.4258230108857740E-017
+                      DIV=   0.0000000000000000       P=   38.492953168411326       ALPHA=   2.1733272840711813       DIR=   59.333712474797217       EPS=   2.1077092071664083E-008
+ CUMULATIVE [kg]: Q=   1900.0000000000000       OUT=   1.9043891700437553E-015  IN=   8.3413594825425735E-016  DIV=   0.0000000000000000       P=   658.01511640053695       ALPHA=   37.123640925696918       DIR=   792.96403812591575       EPS=  -3.0674817708131741E-007
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   2000 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7698049545288086E-002  sekund
+ solving a system of equations...
+ Czas solvera =    4.5361518859863281E-003  sekund
+ OK - number of iterations:     8 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9020E-08 --- 
+ nonlinear P(S) iteration:   1  relative change: 0.1834E-06
+
+matrix/vector creation... nr of elements:   2166  nodes:    2800 time:   2000 sec
+ P(S) range [1/s]: min= 0.70000E-03  max= 0.29735E-02
+ Czas montowania macierzy/wektora =    1.7297029495239258E-002  sekund
+ solving a system of equations...
+ Czas solvera =    9.0408325195312500E-004  sekund
+ OK - number of iterations:     0 ---  desired convergence tolerance: 0.1000E-07 residual norm: 0.9058E-08 --- 
+ nonlinear P(S) iteration:   2  relative change: 0.0000E+00
+ Czas zapisu na dysk =    1.2407064437866211E-002  sekund
+ czas=        2000  masa=   411.89720164835944     
+ MASS BALANCE [kg]: dM=  -2.5927427600436204E-006  Q=   100.00000000000000       OUT=   1.0108259436723558E-016  IN=   4.4258229639385415E-017
+                      DIV=   0.0000000000000000       P=   38.492953206225060       ALPHA=   2.1733272816111096       DIR=   59.333722377306621       EPS=   2.7240002964390442E-007
+ CUMULATIVE [kg]: Q=   2000.0000000000000       OUT=   2.0054717644109910E-015  IN=   8.7839417789364277E-016  DIV=   0.0000000000000000       P=   696.50806960676198       ALPHA=   39.296968207308026       DIR=   852.29776050322232       EPS=  -3.4348147437412990E-008
+
+ Czas calkowity =    3.1181700229644775       sekund
+
+
+ creating 2D data files...
+ Czas podzialu plikow =   0.63234782218933105       sekund
+marek@marek-CUDA:/media/marek/9C1092B1109291BE1/Magazyn/docdr/p

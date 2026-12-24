@@ -2813,9 +2813,12 @@ c    In the supplied test lambda_a is constant: this is exactly zero.
          p(2)=y
          p(3)=z
          do b=1,3
-c--- ~1e-5 of local scale, with a 1 mm lower bound.
-            scale=dmax1(1.0d0,dabs(p(b)))
-            h=dmax1(1.0d-3,1.0d-5*scale)
+c--- Local metric length along physical coordinate direction b.
+            scale=2.0d0/dsqrt(invj(1,b)**2
+     &                       +invj(2,b)**2+invj(3,b)**2)
+c--- Relative geometric step; ensure representable offsets.
+            h=dmax1(1.0d-5*scale,
+     &               8.0d0*spacing(p(b)))
             do c=1,3
                pp(c)=p(c)
                pm(c)=p(c)
@@ -2825,7 +2828,7 @@ c--- ~1e-5 of local scale, with a 1 mm lower bound.
             call diffusion_field(it,pp(1),pp(2),pp(3),kp)
             call diffusion_field(it,pm(1),pm(2),pm(3),km)
             do a=1,3
-               gradk(a,b)=(kp(a)-km(a))/(2.0d0*h)
+               gradk(a,b)=(kp(a)-km(a))/(pp(b)-pm(b))
             enddo
          enddo
          return

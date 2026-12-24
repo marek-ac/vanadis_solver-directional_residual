@@ -20,6 +20,8 @@ The CUDA implementation supports both atomic Element-by-Element operations and a
 
 Vanadis **v2026.3.1** is the current development line. It extends the model toward **terrain-following meshes**, spatially and temporally variable physical fields, **27-point HEX8 volume integration**, **9-point Q4 boundary integration**, and full mass-balance diagnostics. A separate [full-SUPG reference implementation](src_v2026_3_1/SUPG/) is provided to enable direct numerical comparison with the main DR formulation.
 
+An experimental [DR-R (Reaction-aware Directional Residual) extension](src_v2026_3_1/DR-R/) incorporates the local reaction coefficient P(S) into the stabilization parameter. The original DR formulation is recovered when P(S) = 0. Preliminary numerical comparison results are included.
+
 Vanadis **v2026.3.0** introduced a **nonlinear concentration-dependent reaction/decay coefficient P(S)**, solved by **Picard iteration**, together with generalized **time-dependent source handling Q(t)**.
 
 Here, `S` denotes the local or element-representative concentration used to evaluate the nonlinear reaction/decay coefficient `P(S)`.
@@ -476,6 +478,7 @@ The same local HEX8/DR formulation, transient assembly, OpenMP parallelization, 
 - `src_v2026_3_1/` — current v2026.3.1 development baseline, including terrain-following meshes, local physical fields, higher-order Gauss integration, full mass-balance diagnostics, documentation, and validation cases
 - [`src_v2026_3_1/SUPG/`](src_v2026_3_1/SUPG/) — alternative full-SUPG source, mathematical description, and DR–SUPG comparison material
 - [`src_v2026_3_1/SUPG/validation/`](src_v2026_3_1/SUPG/validation/) — results and logs for the SUPG comparison case
+- [`src_v2026_3_1/DR-R/`](src_v2026_3_1/DR-R/) — experimental reaction-aware DR extension, mathematical description, and numerical comparison results
 - `docs/v2026_3_0/` — technical documentation and architectural comparison material for v2026.3.0
 - `tools/` — standalone post-processing utilities for bitmap rendering, animation-frame generation, and NetCDF-4 conversion
 - `source_code.txt` — guide to key source files and release structure
